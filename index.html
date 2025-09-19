@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HTML & CSS Revision — Playground</title>
+    <meta
+      name="description"
+      content="A creative, non-AI-looking HTML + CSS revision playground (separate HTML and CSS files)."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="card" aria-label="Revision index">
+        <h2>HTML & CSS — Revision</h2>
+        <div class="badge">Creative Playground</div>
+        <p class="muted">
+          Jump between practical examples: semantic tags, layout, forms,
+          components, animations and accessibility.
+        </p>
+        <ul>
+          <li><a href="#semantics">Semantic HTML</a></li>
+          <li><a href="#layout">Layout: Flex & Grid</a></li>
+          <li><a href="#components">Components & UI</a></li>
+          <li><a href="#forms">Forms & Validation</a></li>
+          <li><a href="#media">Images, Picture & Video</a></li>
+          <li><a href="#css-advanced">Advanced CSS</a></li>
+          <li><a href="#accessibility">Accessibility</a></li>
+          <li><a href="#kitchen-sink">Kitchen sink — everything</a></li>
+        </ul>
+        <hr />
+      </nav>
+
+      <main>
+        <header class="hero">
+          <div class="hero-left">
+            <h1 class="neon">HTML & CSS Revision Playground</h1>
+            <p class="lead">A single-purpose, handcrafted revision site</p>
+          </div>
+          <div class="hero-right">
+            <div class="blob" aria-hidden="true" title="decorative blob"></div>
+          </div>
+        </header>
+
+        <section id="semantics" class="module">
+          <h3 class="fancy">Semantic HTML</h3>
+          <p class="example">
+            Use semantic elements for structure and accessibility:
+            <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+            <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>,
+            <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>,
+            <code>&lt;footer&gt;</code>.
+          </p>
+
+          <article class="example" aria-labelledby="article-title">
+            <h4 id="article-title">Article demo: headings, figure, lists</h4>
+            <figure class="fig-inline">
+              <svg
+                width="120"
+                height="80"
+                viewBox="0 0 120 80"
+                aria-hidden="true"
+                role="img"
+              >
+                <rect width="120" height="80" rx="8"></rect>
+                <text
+                  x="50%"
+                  y="50%"
+                  dominant-baseline="middle"
+                  text-anchor="middle"
+                  font-size="12"
+                >
+                  SVG
+                </text>
+              </svg>
+              <figcaption class="muted">
+                Figure: Inline SVG example (no external assets required).
+              </figcaption>
+            </figure>
+
+            <p>
+              Short paragraph that contains an
+              <a href="#" onclick="event.preventDefault()">example link</a>, an
+              <strong>emphasis</strong> and a <code>&lt;code&gt;</code> snippet.
+            </p>
+
+            <ol class="counter">
+              <li>Use semantic tags</li>
+              <li>Use correct heading order</li>
+              <li>
+                Use <code>figure/figcaption</code> for images with captions
+              </li>
+            </ol>
+          </article>
+        </section>
+
+        <section id="layout" class="module">
+          <h3>Layout: Flexbox & Grid</h3>
+          <div class="example">
+            <h4>Flexbox quick reference</h4>
+            <div class="flex-demo">
+              <div>flex: 1 1 120px</div>
+              <div class="flex-2">flex: 2</div>
+              <div>flex: 1</div>
+            </div>
+          </div>
+
+          <div class="example">
+            <h4>Grid: cards with auto-placement</h4>
+            <div class="grid-demo">
+              <article>Grid item A</article>
+              <article>Grid item B</article>
+              <article>Grid item C</article>
+            </div>
+          </div>
+        </section>
+
+        <section id="components" class="module">
+          <h3>Components & UI patterns</h3>
+          <div class="example">
+            <h4>Card component</h4>
+            <article class="card-row">
+              <div class="card-badge">UI</div>
+              <div>
+                <h5>Card title</h5>
+                <p class="muted">Short description and meta.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="forms" class="module">
+          <h3>Forms & Validation</h3>
+          <form
+            onsubmit="event.preventDefault();alert('Form submission prevented for demo');"
+          >
+            <div class="row">
+              <label class="flex">
+                <div>Name</div>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                />
+              </label>
+              <label class="flex">
+                <div>Email</div>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </label>
+            </div>
+
+            <label>
+              <div>Role</div>
+              <select name="role">
+                <option>Student</option>
+                <option>Developer</option>
+                <option>Designer</option>
+              </select>
+            </label>
+
+            <label>
+              <div>Message (min 10 chars)</div>
+              <textarea
+                name="message"
+                minlength="10"
+                placeholder="Write something..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="agree" required />
+              <span class="muted">I agree to the terms</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="reset" class="btn">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="media" class="module">
+          <h3>Images, picture & video</h3>
+          <p class="example">
+            Use <code>&lt;picture&gt;</code> with <code>source</code> for
+            responsive images; use <code>&lt;figure&gt;</code> for captions;
+            prefer inline SVG for icons.
+          </p>
+
+          <figure class="example">
+            <picture>
+              <svg width="320" height="140" viewBox="0 0 320 140" role="img">
+                <rect width="320" height="140" rx="10"></rect>
+                <text
+                  x="50%"
+                  y="50%"
+                  dominant-baseline="middle"
+                  text-anchor="middle"
+                >
+                  Responsive image (SVG)
+                </text>
+              </svg>
+            </picture>
+            <figcaption class="muted">
+              Picture: serve different formats and sizes in production.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="css-advanced" class="module">
+          <h3>Advanced CSS techniques</h3>
+          <div class="example">
+            <h4>Custom properties & calc()</h4>
+            <p class="muted">
+              Examples: <code>width: calc(100% - 32px);</code>,
+              <code>font-size: clamp(14px, 1.6vw, 20px);</code>
+            </p>
+          </div>
+        </section>
+
+        <section id="accessibility" class="module">
+          <h3>Accessibility & SEO</h3>
+          <ul class="example">
+            <li>Use semantic tags for meaning and landmarks.</li>
+            <li>
+              Use <code>alt</code> text on images and proper
+              <code>aria-*</code> where necessary.
+            </li>
+            <li>Ensure color contrast and keyboard focus states.</li>
+          </ul>
+        </section>
+
+        <section id="kitchen-sink" class="module">
+          <h3>Kitchen sink — everything</h3>
+          <div class="example">
+            <table aria-label="Sample data">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Type</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Flexbox</td>
+                  <td>Layout</td>
+                  <td>Great for 1D layouts</td>
+                </tr>
+                <tr>
+                  <td>Grid</td>
+                  <td>Layout</td>
+                  <td>Best for 2D layouts</td>
+                </tr>
+                <tr>
+                  <td>picture</td>
+                  <td>Media</td>
+                  <td>Responsive images</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <pre><code>&lt;!-- Example snippet --&gt;
+&lt;header&gt;&lt;h1&gt;Title&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;&lt;article&gt;...&lt;/article&gt;&lt;/main&gt;</code></pre>
+          </div>
+
+          <footer>
+            <p class="muted">
+              Handcrafted for revision. Want animations, a dark/light switch, or
+              a printable cheatsheet? Tell me which and I'll add it.
+            </p>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
